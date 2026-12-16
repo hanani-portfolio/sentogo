@@ -1,0 +1,461 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   Base / Variables
+   ========================================================================== */
+:root {
+  --color-bg: #1E1E24;
+  --color-white: #FFFFFF;
+  --color-surface: #FAF6F2;
+  --color-main: #E85D04;
+  --color-main-light: #EC772F;
+  --color-sub: #3D2314;
+  --color-light: #FFF0E5;
+  --color-text: #1E1E24;
+  --color-text-muted: #6b5b50;
+  --color-border: #E3D5CC;
+
+  --frame-width: 390px;
+  --frame-height: 844px;
+  --frame-radius: 40px;
+
+  --font-logo: "RocknRoll One", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "メイリオ", Meiryo, sans-serif;
+  --font-heading: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "メイリオ", Meiryo, sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "メイリオ", Meiryo, sans-serif;
+
+  --radius: 14px;
+  --radius-pill: 999rem;
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   App frame（スマートフォン画面フレーム）
+   ========================================================================== */
+.app-frame {
+  width: var(--frame-width);
+  height: var(--frame-height);
+  background-color: var(--color-white);
+  border-radius: var(--frame-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 390px) {
+  .app-frame {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+}
+
+/* ==========================================================================
+   Header / Content / BottomNav（ヘッダー・ナビ固定、コンテンツはスクロール）
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 64px;
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  padding: 6px 0;
+}
+
+/* ==========================================================================
+   Icon slot（アイコン差し替え用スロット：24x24pxガイド枠）
+   ========================================================================== */
+.icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.icon-slot img,
+.icon-slot svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* ==========================================================================
+   App header title（ロゴ：上から下に暗くなるオレンジグラデーション）
+   ========================================================================== */
+.app-header__title {
+  font-family: var(--font-logo);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--color-sub);
+  background: linear-gradient(to bottom, var(--color-main-light), var(--color-main));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-header__actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Hero（メインビジュアルエリア：画像の上にキャッチコピー・検索エリアをオーバーレイ）
+   ========================================================================== */
+.app-hero {
+  position: relative;
+  height: 80vh;
+  background-color: #D94E00;
+  overflow: hidden;
+}
+
+.app-hero__visual {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.app-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.app-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(30, 30, 36, 0.1) 0%, rgba(30, 30, 36, 0.2) 100%);
+}
+
+/* キャッチコピー＋検索エリアを1ブロックにまとめてオーバーレイ配置 */
+.app-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  /* display: flex;
+  flex-direction: column; */
+  gap: 24px;
+  padding: 32px 16px;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-rows: .6fr 1fr;
+}
+
+/* キャッチコピー（2行表示、上下にたっぷり余白） */
+.app-hero__catch {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  line-height: 1.1;
+  margin: 0;
+  /* max-width: calc(100% - 32px); */
+  align-content: end;
+}
+
+/* ==========================================================================
+   Search area（検索エリア：検索フィールド＋12個フィルター、hero内オーバーレイ下部）
+   ========================================================================== */
+.app-search-area {
+  background-color: color-mix(in srgb, var(--color-white) 50%, transparent);
+  backdrop-filter: blur(5px);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* 検索フィールド */
+.app-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  padding: 2px;
+}
+
+.app-search__icon {
+  margin-left: 10px;
+  border: none;
+  background: transparent;
+}
+
+.app-search__input {
+  flex: 1;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 8px 10px 0;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.app-search__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.app-search__btn {
+  padding: 4px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-main);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  margin-right: 12px;
+}
+
+.app-filters__title {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-sub);
+  margin-block: 4px;
+}
+
+/* フィルター（4列×3行＝12個） */
+
+.app-filters__grid {
+  display: grid;
+  /*同幅にするテクニック*/
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.filter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.filter-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-main);
+}
+
+.filter-card__icon {
+  border: none;
+  background: transparent;
+  width: 32px;
+  height: 32px;
+}
+
+.filter-card__label {
+  font-family: var(--font-heading);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--color-sub);
+  text-align: center;
+  line-height: 1.2;
+  /* white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; */
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Recommend card（おすすめ施設カード 1件：カード内に画像）
+   ========================================================================== */
+.app-recommend {
+  padding: 16px;
+  background-color: var(--color-white);
+}
+
+.recommend-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.recommend-card__img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  background-color: var(--color-main);
+}
+
+.recommend-card__info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recommend-card__badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-light);
+  color: var(--color-sub);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  align-self: flex-start;
+}
+
+.recommend-card__name {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--color-text);
+}
+
+.recommend-card__amenities {
+  display: flex;
+  gap: 10px;
+  padding: 0 12px 12px;
+  flex-wrap: wrap;
+}
+
+.recommend-card__amenity {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+}
+
+/* ==========================================================================
+   Bottom navigation（画面下部固定 4タブ）
+   ========================================================================== */
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-text-muted);
+  transition: color 0.2s;
+}
+
+.nav-tab__icon {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+}
+
+.nav-tab.is-active {
+  color: var(--color-main);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 767px) {
+  .app-search__input {
+    font-size: 13px;
+  }
+
+  .filter-card__label {
+    font-size: 9px;
+  }
+
+  .recommend-card__name {
+    font-size: 16px;
+  }
+}

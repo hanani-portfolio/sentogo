@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>銭湯GO! | 都市型サウナ・銭湯検索</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=RocknRoll+One&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-frame">
+
+    <!-- アプリヘッダー -->
+    <header class="app-header">
+      <div class="app-header__title">銭湯GO!</div>
+      <div class="app-header__actions">
+        <div class="icon-slot" data-icon-name="通知">
+          <!-- 24x24アイコン -->
+        </div>
+        <div class="icon-slot" data-icon-name="設定">
+          <!-- 24x24アイコン -->
+        </div>
+      </div>
+    </header>
+
+    <!-- スクロール可能なコンテンツ部 -->
+    <div class="app-content">
+
+      <!-- メインビジュアルエリア（ヒーロー）＋ キャッチコピー・検索エリアがオーバーレイ -->
+      <section class="app-hero">
+        <div class="app-hero__visual">
+          <img src="./images/hotspot.webp" alt="モダン銭湯のサムネイル" class="app-hero__img">
+          <!-- <div class="app-hero__overlay"></div> -->
+        </div>
+
+        <!-- キャッチコピー＋検索エリアを1つのブロックにまとめてオーバーレイ配置 -->
+        <div class="app-hero__content">
+          <div class="app-search-area">
+            <div class="app-search">
+              <div class="app-search__field">
+                <div class="icon-slot app-search__icon" data-icon-name="虫眼鏡">
+                  <!-- 24x24アイコン -->
+                </div>
+                <input type="text" class="app-search__input" placeholder="エリア・施設名で検索">
+                <button type="submit" class="app-search__btn">GO!</button>
+              </div>
+            </div>
+
+            <!-- こだわり条件・設備フィルター（4列×3行＝12個） -->
+            <h3 class="app-filters__title">こだわりフィルター</h3>
+            <div class="app-filters">
+              <div class="app-filters__grid">
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="サウナ">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">サウナ</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="水風呂">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">水風呂</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="外気浴">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">外気浴</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="ロウリュ">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">ロウリュ</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="天然温泉">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">天然温泉</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="電気風呂">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">電気風呂</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="炭酸泉">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">炭酸泉</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="休憩スペース">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">休憩スペース</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="食事処">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">食事処</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="タオルレンタル">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">タオルレンタル</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="ドライヤー充実">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">ドライヤー充実</span>
+                </button>
+                <button class="filter-card" type="button">
+                  <div class="icon-slot filter-card__icon" data-icon-name="24時間営業">
+                    <!-- 32x32アイコン -->
+                  </div>
+                  <span class="filter-card__label">24時間営業</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="app-hero__catch">素の自分に戻る、<br>いつもの湯船。</p>
+
+        </div>
+      </section>
+
+      <!-- おすすめ施設カード（1件） -->
+      <section class="app-recommend">
+        <article class="recommend-card">
+          <img src="./images/sento_thumb.webp" alt="黄金湯・別館の施設画像" class="recommend-card__img">
+          <div class="recommend-card__info">
+            <span class="recommend-card__badge">サウナ 98℃ / 水風呂 14℃</span>
+            <h3 class="recommend-card__name">黄金湯・別館</h3>
+          </div>
+          <div class="recommend-card__amenities">
+            <div class="icon-slot recommend-card__amenity" data-icon-name="サウナ">
+              <!-- 24x24アイコン -->
+            </div>
+            <div class="icon-slot recommend-card__amenity" data-icon-name="水風呂">
+              <!-- 24x24アイコン -->
+            </div>
+            <div class="icon-slot recommend-card__amenity" data-icon-name="外気浴">
+              <!-- 24x24アイコン -->
+            </div>
+            <div class="icon-slot recommend-card__amenity" data-icon-name="休憩スペース">
+              <!-- 24x24アイコン -->
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </div>
+
+    <!-- ボトムナビゲーション（画面下部固定） -->
+    <nav class="app-bottom-nav">
+      <a href="#" class="nav-tab is-active">
+        <div class="icon-slot nav-tab__icon" data-icon-name="探す">
+          <!-- 24x24アイコン -->
+        </div>
+        <span class="nav-tab__label">探す</span>
+      </a>
+      <a href="#" class="nav-tab">
+        <div class="icon-slot nav-tab__icon" data-icon-name="マップ">
+          <!-- 24x24アイコン -->
+        </div>
+        <span class="nav-tab__label">マップ</span>
+      </a>
+      <a href="#" class="nav-tab">
+        <div class="icon-slot nav-tab__icon" data-icon-name="サ活記録">
+          <!-- 24x24アイコン -->
+        </div>
+        <span class="nav-tab__label">サ活記録</span>
+      </a>
+      <a href="#" class="nav-tab">
+        <div class="icon-slot nav-tab__icon" data-icon-name="マイページ">
+          <!-- 24x24アイコン -->
+        </div>
+        <span class="nav-tab__label">マイページ</span>
+      </a>
+    </nav>
+
+  </div>
+
+</body>
+
+</html>
